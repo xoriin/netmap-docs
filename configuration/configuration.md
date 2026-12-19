@@ -43,10 +43,11 @@ Set these before you expose NetMap to users:
 | `TRUSTED_HOSTS` | No | `[]` | JSON-style list | No | Yes | Enables Starlette TrustedHostMiddleware when non-empty. |
 | `TRUSTED_PROXY_IPS` | No | `[]` | JSON-style list | No | Yes | Used by request IP helper for forwarded headers. |
 | `FORWARDED_ALLOW_IPS` | No | `127.0.0.1` | uvicorn value | No | Yes | Passed to uvicorn `--forwarded-allow-ips` by entrypoint. |
-| `SECURE_HEADERS_ENABLED` | No | `true` | boolean | No | Yes | Enables security headers middleware. |
+| `SECURE_HEADERS_ENABLED` | No | `true` | boolean | No | Yes | Enables security headers on API responses and on the app page itself. |
 | `SECURE_HSTS_ENABLED` | No | `false` | boolean | No | Yes | Adds HSTS when secure headers are enabled. |
 | `SECURE_HSTS_MAX_AGE` | No | `31536000` | integer seconds | No | Yes | HSTS max-age. |
-| `SECURE_CONTENT_SECURITY_POLICY` | No | strict self policy | string | No | Yes | Content Security Policy header value. |
+| `SECURE_CONTENT_SECURITY_POLICY` | No | strict self policy | string | No | Yes | Content Security Policy for API responses. |
+| `SECURE_APP_CONTENT_SECURITY_POLICY` | No | self policy that also allows the status page script hash and OpenStreetMap for Locations maps | string | No | Yes | Content Security Policy for the app page and its assets. A value containing `"`, `$`, `\` or braces is ignored with a startup warning. |
 | `SECURE_REFERRER_POLICY` | No | `strict-origin-when-cross-origin` | string | No | Yes | Referrer-Policy header. |
 | `SECURE_PERMISSIONS_POLICY` | No | `camera=(), geolocation=(), microphone=()` | string | No | Yes | Permissions-Policy header. |
 | `AUTH_COOKIE_SECURE` | No | `false` | boolean | No | Yes | Marks auth cookies Secure; enable behind HTTPS. |
