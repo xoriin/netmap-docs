@@ -26,6 +26,8 @@ An address can only be tracked once. Adding an already tracked single address is
 
 For a single address, the form also offers **Location**, **Status**, **Device**, and **Purpose**, with **Owner**, **URL**, **Tags**, and **Notes** under **More details**. When the entry covers more than one address, the per-address fields are hidden and every created address gets the chosen location and status, which defaults to **Available** — so a range you have just been given shows up as free capacity.
 
+**URL** must start with `http://` or `https://`; other links are refused. A URL saved before 1.8.4 that uses another scheme (such as `javascript:`) is kept but no longer shown as a link.
+
 ### Extend Or Correct A Range
 
 To expand an existing block, choose **Add external IP** and enter the larger CIDR or range. For example, enter `203.0.113.0/24` after previously adding `203.0.113.0/26`. NetMap keeps the 62 existing addresses and adds the 192 missing usable addresses. Existing purposes, notes, owners, tags, statuses, locations and device links remain unchanged; the form's settings apply only to new addresses.
