@@ -26,7 +26,7 @@ An address can only be tracked once. Adding an already tracked single address is
 
 For a single address, the form also offers **Location**, **Status**, **Device**, and **Purpose**, with **Owner**, **URL**, **Tags**, and **Notes** under **More details**. When the entry covers more than one address, the per-address fields are hidden and every created address gets the chosen location and status, which defaults to **Available** — so a range you have just been given shows up as free capacity.
 
-**URL** must start with `http://` or `https://`; other links are refused. A URL saved before 1.8.4 that uses another scheme (such as `javascript:`) is kept but no longer shown as a link.
+**URL** must start with `http://` or `https://`; other links are refused. A URL saved before 1.8.4 that uses another scheme (such as `javascript:`) is no longer shown.
 
 ### Extend Or Correct A Range
 
