@@ -61,7 +61,7 @@ A custom role with claim/create access but without general IPAM editing receives
 
 ## Conflicts
 
-Conflicts identify duplicate addresses, overlapping subnets, gateway/DHCP-range collisions, and reservation/lease/device disagreements. Open the source records from the conflict row, correct the underlying device/subnet/lease/reservation, then refresh. A conflict is not resolved by hiding it or deleting a current lease without understanding its source.
+Conflicts identify duplicate addresses, overlapping subnets, gateway/DHCP-range collisions, and reservation/lease/device disagreements. A device whose address is recorded under External IPs is not reported as outside every subnet. Open the source records from the conflict row, correct the underlying device/subnet/lease/reservation, then refresh. A conflict is not resolved by hiding it or deleting a current lease without understanding its source.
 
 ## DHCP Leases
 
