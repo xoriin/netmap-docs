@@ -18,7 +18,7 @@ Inventory is the searchable table of every device NetMap knows about. Any signed
 
 ## Workspace Tour
 
-The header contains the device total and refresh state. The toolbar provides search, status/favourite/group/site/type filters, Add device, Scan, Import, and the bulk-actions menu. The grid shows identity, health, type, group/VLAN, location, and monitoring information; select a row to open its overview drawer. Pagination and page size are local browser preferences.
+The header contains the device total and refresh state. The toolbar provides search, status/favourite/group/site/type filters, Add device, Scan, Import, and the bulk-actions menu. The grid shows identity, health, type, group/VLAN, location, and monitoring information; select a row to open its overview drawer. Pagination, page size and sort order are local browser preferences.
 
 ## Search, Filters And Sorting
 
@@ -30,7 +30,7 @@ Search matches rendered identity fields, including display name, hostname, IP ad
 - Location includes each site and an explicit `Unassigned` option.
 - Favourites limits rows to devices favourited by the current user.
 
-Click a sortable header to change direction. IP columns use numeric address ordering rather than lexical string ordering.
+Click a sortable header to change direction. The column and direction you choose are remembered in this browser. IP columns use numeric address ordering rather than lexical string ordering.
 
 ## Typical Workflow
 
