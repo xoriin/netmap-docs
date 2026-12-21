@@ -37,6 +37,8 @@ OIDC_ALLOW_UNVERIFIED_EMAIL=false
 OIDC_MFA_POLICY=local_totp
 ```
 
+The issuer is the provider's base URL, for example `https://accounts.google.com` for Google. If you paste the discovery document URL (ending in `/.well-known/openid-configuration`), NetMap uses the base URL from it.
+
 SuperAdmin-managed settings in Admin → Security → Single Sign-On override environment values for managed fields. The client secret is encrypted with `MASTER_KEY` and is write-only after saving. Do not expect it to be returned by the settings API.
 
 ## Test Before Enabling Required SSO
@@ -98,6 +100,7 @@ Relevant settings include `OIDC_GROUP_CLAIM`, `OIDC_ROLE_MAPPINGS`, `OIDC_MANAGE
 - **State or nonce error:** retry in a fresh window and check that the reverse proxy preserves cookies and `X-Forwarded-Proto`.
 - **Email link did not occur:** verify the email claim is verified and that the issuer/subject is not already linked to another account.
 - **Unexpected role:** disable provider-managed roles, review the claim mapping, and restore the local role from Admin.
+- **No OpenID discovery document (HTTP 404):** the provider was reached but the issuer URL is wrong. Use the provider's base URL, not its sign-in or token endpoint.
 - **Provider unreachable:** test issuer discovery and JWKS reachability from inside the NetMap network namespace.
 
 ## API Endpoints
