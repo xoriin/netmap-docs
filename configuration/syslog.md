@@ -6,17 +6,17 @@ keywords: [syslog, firewall, logs]
 
 # Syslog
 
-NetMap can receive syslog messages from firewalls, routers, switches, and other network devices. Syslog data is stored in a separate SQLite database, `firewall.db`, so high-volume log writes are isolated from the main inventory and application database.
+NetMap can receive firewall events by syslog from firewalls and routers. It is not a general syslog server: a message is stored only when NetMap can read a source or destination IP, protocol, or action from it. Others, such as system, DHCP, or Wi-Fi logs, are counted as **Unparsed packets** and not kept. Syslog data is stored in a separate SQLite database, `firewall.db`, so high-volume log writes are isolated from the main inventory and application database.
 
 ## When To Enable Syslog
 
 Enable syslog when you want NetMap to provide a searchable firewall/security event surface. Common senders include:
 
-- firewall appliances;
-- routers;
-- managed switches;
-- Linux hosts;
-- other systems that can forward RFC-style syslog messages.
+- pfSense and OPNsense;
+- UniFi gateways;
+- MikroTik routers;
+- OpenWrt and other iptables-based firewalls;
+- other systems that send firewall events as JSON or `src=`/`dst=` style fields.
 
 Syslog is optional for inventory, topology, monitoring, and IPAM.
 
@@ -50,6 +50,12 @@ FIREWALL_LOG_RETENTION_DAYS=14
 ```
 
 Restart NetMap after changing these values.
+
+## MikroTik
+
+Send the `firewall` topic to a remote logging action pointing at the NetMap host and port, and turn on logging for the firewall rules you want to see. The default, BSD syslog, and CEF remote formats all work over UDP. Over TCP, use CEF, because RouterOS does not separate messages in the other formats.
+
+RouterOS does not log what a rule did. Put the action in the rule's log prefix, such as `drop-wan` or `ACCEPT`, for NetMap to show it. The prefix is stored as the rule ID and the chain as the reason.
 
 ## Choosing UDP Or TCP
 
@@ -132,7 +138,11 @@ curl --fail-with-body \
 
 ### Events Do Not Arrive
 
-Check:
+Received events appear in **Security**. **Tools → Logs** is NetMap's own application log and does not show them.
+
+If **Unparsed packets** on the Security page is rising, messages are arriving but are not firewall events NetMap can read. **Admin → System** shows the last dropped message.
+
+Otherwise check:
 
 - `SYSLOG_ENABLED=true`;
 - the correct protocol-specific listener is enabled;

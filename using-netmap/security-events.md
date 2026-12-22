@@ -18,7 +18,7 @@ The Security workspace is the broad firewall/syslog search surface. It is separa
 
 ## Ingestion
 
-Configure a firewall, router, switch, or host to forward syslog to the NetMap host and the enabled listener. Defaults are UDP `1514` and TCP `1514`; bridge mode requires publishing both protocol ports, while host mode binds them directly. UDP is lightweight but lossy; TCP provides a persistent stream with a configured connection limit. Messages are capped by `SYSLOG_MAX_LINE_BYTES` (default 8192), and `SYSLOG_MAX_TCP_CONNECTIONS` limits concurrent TCP senders.
+Configure a firewall or router to forward its firewall events by syslog to the NetMap host and the enabled listener. Other syslog messages are counted as unparsed and not stored; see [Syslog](../configuration/syslog.md). Defaults are UDP `1514` and TCP `1514`; bridge mode requires publishing both protocol ports, while host mode binds them directly. UDP is lightweight but lossy; TCP provides a persistent stream with a configured connection limit. Messages are capped by `SYSLOG_MAX_LINE_BYTES` (default 8192), and `SYSLOG_MAX_TCP_CONNECTIONS` limits concurrent TCP senders.
 
 `SYSLOG_SENDER_ALLOWLIST` accepts sender IPs/CIDRs. Rejected senders are logged as rejected, including the proxy/trusted-client interpretation where configured. Restrict the allowlist to expected devices and test with a single sender before broadening it.
 
@@ -50,6 +50,7 @@ Schema-level corruption of `firewall.db` triggers controlled disposal, removal o
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
+| no events arrive, **Unparsed packets** rising | messages are not firewall events NetMap can read | check the last dropped message in **Admin → System** and send firewall logs |
 | no events arrive | listener disabled, wrong port/protocol, firewall, or bridge mapping | check `SYSLOG_*`, publish ports, and inspect container logs |
 | sender rejected | allowlist excludes its address or proxy trust is wrong | correct the CIDR/forwarded-client configuration |
 | fields are empty | unsupported sender format | retain/search the raw log and add a parser mapping if supported |
