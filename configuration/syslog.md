@@ -55,7 +55,7 @@ Restart NetMap after changing these values.
 
 Send the `firewall` topic to a remote logging action pointing at the NetMap host and port, and turn on logging for the firewall rules you want to see. The default, BSD syslog, and CEF remote formats all work over UDP. Over TCP, use CEF, because RouterOS does not separate messages in the other formats.
 
-RouterOS does not log what a rule did. Put the action in the rule's log prefix, such as `drop-wan` or `ACCEPT`, for NetMap to show it. The prefix is stored as the rule ID and the chain as the reason.
+CEF is the best choice because it includes what the rule did. The default and BSD syslog formats leave that out, so put the action in the rule's log prefix, such as `drop-wan` or `ACCEPT`, for NetMap to show it. The prefix is stored as the rule ID, and the chain as the reason when RouterOS sends it.
 
 ## Choosing UDP Or TCP
 
