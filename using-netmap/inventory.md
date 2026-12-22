@@ -18,7 +18,7 @@ Inventory is the searchable table of every device NetMap knows about. Any signed
 
 ## Workspace Tour
 
-The header contains the device total and refresh state. The toolbar provides search, status/favourite/group/site/type filters, Add device, Scan, Import, and the bulk-actions menu. The grid shows identity, health, type, group/VLAN, location, and monitoring information; select a row to open its overview drawer. Pagination, page size and sort order are local browser preferences.
+The header contains the device total and refresh state. The toolbar provides group/VLAN, location, type and status filters, a star that shows favourites only, search, and **+ Device**. The arrow beside **+ Device** holds **Import from a file** and **Scan the network**. When space is short, such as with a device open, the filters fold into one **Filters** button that shows how many are on. The **×** button clears every filter. The grid shows identity, health, type, group/VLAN, location, and monitoring information; select a row to open its overview drawer. Pagination, page size and sort order are local browser preferences.
 
 ## Search, Filters And Sorting
 
@@ -43,7 +43,7 @@ Click a sortable header to change direction. The column and direction you choose
 
 ## Columns And Selection
 
-Drag a column divider to resize one column; your widths are saved in this browser. Double-click a divider to reset the defaults. Wide grids scroll sideways. Select individual rows or use the header selection control; the bulk menu appears when at least one row is selected.
+Drag a column divider to resize one column; your widths are saved in this browser. Double-click a divider to reset the defaults. Wide grids scroll sideways. Tick individual rows, or use the tick box in the table header to select every device on the page. While anything is ticked, the toolbar shows the bulk actions instead: **Select all** (every device matching the filters, on all pages), **Change**, **Enable**, **Disable**, **Delete**, and **×** to clear the selection. On a phone, the same actions are in the **Bulk** menu.
 
 Bulk actions can assign a group/VLAN, device type, or location (including clearing a value), pause or resume monitoring, and delete devices. Every destructive operation asks for confirmation. Bulk edits require `topology_write`; deleting a device also removes or detaches related records according to the API device-delete rules.
 

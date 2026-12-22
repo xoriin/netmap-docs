@@ -20,7 +20,7 @@ Large ranges show an estimate before confirmation. Host-count limits, discovery 
 
 ## Start A Scan
 
-1. Choose **Scan** in the Topology toolbar, Inventory or Overview to open **Discover devices**.
+1. In Topology or Inventory, open the arrow beside **+ Device** and choose **Scan the network** (or choose **Scan** on Overview) to open **Discover devices**.
 2. Enter the target(s), choose ping sweep or basic port detection, and select an optional group and location.
 3. Choose optional SNMP enrichment: a saved profile or manual community where supported. Never paste secrets into notes.
 4. Confirm the estimate and choose **Start scan**.

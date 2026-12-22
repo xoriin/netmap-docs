@@ -26,7 +26,7 @@ Topology turns inventory records into an interactive map of devices, group zones
 
 ## Workspace Tour
 
-The canvas occupies the centre, with a toolbar/ribbon for search, fit, layout, display preferences, Path mode, exports, and named layouts. The entity list can search and select devices, links, and groups. The mini-map shows the current model extent; the details panel edits the selected entity. Site filtering, online/offline counts, and a live refresh indicator describe the current graph view rather than the entire database.
+The canvas occupies the centre, with a toolbar for the site filter, **Groups**, **Display**, **Export**, **Link mode** and **+ Device**. The arrow beside **+ Device** holds **Add a link** and **Scan the network**. **Fit**, **Find**, **Path** and **Layouts** sit on the map itself. On a phone, Fit, Reset view, Scan and + Link are plain toolbar buttons. The entity list can search and select devices, links, and groups. The mini-map shows the current model extent; the details panel edits the selected entity. Site filtering, online/offline counts, and a live refresh indicator describe the current graph view rather than the entire database.
 
 ## Canvas Navigation And Display
 
@@ -54,9 +54,9 @@ Edit or delete a selected link from the details panel; direction controls determ
 
 ## Layout Controls And Persistence
 
-Fit frames the current graph, Reset returns the default view, and Auto-arrange recalculates positions. Auto-arrange and group-shape controls can change saved positions, so save deliberately. Group layout supports rows or rings, with device spacing and devices-per-row/ring limits. Node size, label size, group-zone opacity, and edge-label size are display preferences; Reset one group restores that group's layout without deleting its devices or links. **Reset to defaults**, at the bottom of the Display menu, returns every slider to its default: the selected group's node size, spacing, devices per row or rings and device label size, plus the background and link label sizes, which apply to every group. Group positions and the Grid/Radial choice stay as they are.
+Fit frames the current graph, **Reset view** (at the bottom of the Display menu) clears the saved positions and returns the default view, and Auto-arrange recalculates positions. Auto-arrange and group-shape controls can change saved positions, so save deliberately. Group layout supports rows or rings, with device spacing and devices-per-row/ring limits. Node size, label size, group-zone opacity, and edge-label size are display preferences; Reset one group restores that group's layout without deleting its devices or links. **Reset to defaults**, also in the Display menu, returns every slider to its default: the selected group's node size, spacing, devices per row or rings and device label size, plus the background and link label sizes, which apply to every group. Group positions and the Grid/Radial choice stay as they are.
 
-Untick **Boxes** (beside **Icons** and **Text** in the toolbar) to hide every group and VLAN box and place devices freely. Devices keep their positions and their group membership — filtering, colours and per-group sizing still apply — and links drawn to a group attach to that group's main device while boxes are hidden. Dragging a whole group isn't available while boxes are off. Ticking **Boxes** again wraps each group around wherever its devices now sit; **Auto-arrange** tidies them back into rows. The choice is saved with your layout.
+Untick **Boxes** (beside **Icons** and **Text** at the top of the Display menu) to hide every group and VLAN box and place devices freely. Devices keep their positions and their group membership — filtering, colours and per-group sizing still apply — and links drawn to a group attach to that group's main device while boxes are hidden. Dragging a whole group isn't available while boxes are off. Ticking **Boxes** again wraps each group around wherever its devices now sit; **Auto-arrange** tidies them back into rows. The choice is saved with your layout.
 
 Device labels wrap onto more lines rather than being cut off, so long names stay readable on the map, in the Devices list and in the details panel.
 
@@ -68,7 +68,7 @@ Owners can generate a 12-character share code, copy it, revoke it, or import a c
 
 ## Export
 
-PNG exports a raster image for quick sharing, SVG exports a scalable graph with labels and sanitised custom icon paths, and PDF produces a report-style page. Export the visible/current layout after fitting it; very large graphs may need a smaller selection or adjusted label sizes. Export permissions are separate from write permissions where configured.
+The **Export** menu in the toolbar offers three formats. PNG exports a raster image for quick sharing, SVG exports a scalable graph with labels and sanitised custom icon paths, and PDF produces a report-style page. Export the visible/current layout after fitting it; very large graphs may need a smaller selection or adjusted label sizes. Export permissions are separate from write permissions where configured.
 
 ## Troubleshooting
 
