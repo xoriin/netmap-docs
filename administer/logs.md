@@ -8,6 +8,8 @@ keywords: [admin, logs, application log, traceback, diagnostics, troubleshooting
 
 **Admin → Logs** shows NetMap's own recent log entries, so you can see what the server is doing without shell access to the container. You need `diagnostics_view`.
 
+Events your firewall sends to NetMap aren't in this list. They're in **Security**; on a computer, **Firewall events** at the top of the list takes you there if you have `security_view`.
+
 ## Read And Filter Entries
 
 - Filter by **Level** (the level you pick and above), **Source** (such as `monitors`, `discovery`, `snmp`, `auth` or `syslog`), **Text** in the message, logger or exception, and a **Since** and **Until** time under **Any time**. On a phone, all but the text search are behind **Filters**. Times are shown in your browser's time zone.
