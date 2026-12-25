@@ -41,6 +41,35 @@ The issuer is the provider's base URL, for example `https://accounts.google.com`
 
 SuperAdmin-managed settings in Admin → Security → Single Sign-On override environment values for managed fields. The client secret is encrypted with `MASTER_KEY` and is write-only after saving. Do not expect it to be returned by the settings API.
 
+## Example: Google
+
+You need a Google account that can use the [Google Cloud console](https://console.cloud.google.com/), and a NetMap address that starts with `https://` and uses a real domain name, such as `netmap.example.com`. Google doesn't accept an IP address or a made-up ending such as `.local` or `.lan`. The address doesn't have to be reachable from the internet. For testing on the same computer, Google also accepts `http://localhost`.
+
+**In Google**
+
+1. Create a project, or choose an existing one.
+2. Set up the OAuth consent screen. Choose **Internal** to allow only your Google Workspace organisation, or **External** for any Google account. NetMap only asks for a person's name, email and profile, so you don't need to add test users.
+3. Create an OAuth client with the type **Web application**.
+4. Under **Authorized redirect URIs**, add your NetMap address followed by `/api/v1/auth/oidc/callback`, for example `https://netmap.example.com/api/v1/auth/oidc/callback`. It must match exactly, including `https` and with no slash at the end.
+5. Copy the client ID and client secret.
+
+**In NetMap**, go to Admin → Security → Single Sign-On and enter:
+
+| Field | Value |
+|---|---|
+| **Provider name** | `Google` |
+| **Issuer URL** | `https://accounts.google.com` |
+| **Client ID** | The client ID from Google |
+| **Client secret** | The client secret from Google |
+| **Redirect URL** | The same address you gave Google. Leave it empty to use the address built from `APP_URL`. |
+| **Scopes** | `openid profile email` |
+
+Save, then select **Test provider**. When every check passes, turn on **Enable "Continue with SSO" on the login screen** and save again.
+
+Decide who can sign in. **External** lets any Google account reach NetMap, so before you turn on **Auto-provision new users on first SSO sign-in**, set **Allowed email domains** to your own domain. Don't use `gmail.com` there, because it lets in anyone with a Gmail address. With auto-provision off, people need an existing NetMap account: they link it from [Profile](../using-netmap/profile.md#single-sign-on), or you turn on link by email.
+
+Google doesn't send group membership when people sign in, so set roles in NetMap instead of using role mappings.
+
 ## Test Before Enabling Required SSO
 
 1. Configure the issuer, client, callback, and scopes.
