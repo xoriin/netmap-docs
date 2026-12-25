@@ -16,7 +16,7 @@ The all-in-one image includes nmap and grants the `netmap` user passwordless sud
 
 Targets may be a single IPv4/IPv6 address, CIDR, comma-separated addresses/ranges, or a private `start-end` range. NetMap preserves the entered range for display but normalises it to CIDR arguments before invoking nmap. **Ping sweep** discovers responsive hosts and reverse-DNS names without scanning ports. **Basic port detection** adds the configured lightweight port probe and takes longer.
 
-Large ranges show an estimate before confirmation. Host-count limits, discovery rate limits, and `discovery_process_timeout_seconds` protect the scheduler and container. Reverse DNS runs after the sweep, in parallel and within its own time budget, so a subnet without reverse DNS no longer runs into the scan timeout. A scan that exceeds a configured maximum must be reduced rather than forced through the UI.
+Large ranges show an estimate before confirmation. Host-count limits, discovery rate limits, and `discovery_process_timeout_seconds` protect the scheduler and container. Reverse DNS runs after the sweep, in parallel and within its own time budget, so a subnet without reverse DNS no longer runs into the scan timeout. If a scan still runs out of time, it is marked failed but keeps the devices it had finished, which you can review and import. In a port scan, a device that could not be fully checked shows **Port check timed out** instead of its open ports. A scan that exceeds a configured maximum must be reduced rather than forced through the UI.
 
 ## Start A Scan
 
