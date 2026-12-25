@@ -36,6 +36,8 @@ Device icons, labels, group visibility, and hidden-group search are independent 
 
 Group zones contain their member devices, and [cloud groups](./vlans.md#cloud-groups) are drawn with a dashed outline; a relationship can connect devices, groups, or a device to its parent zone. Path mode accounts for both drawn edges and membership hops, so a device-to-switch route can pass through a VLAN/group zone even when no direct edge is drawn. If no route exists, the endpoints remain selected and the UI reports no path.
 
+A device that is down has a red icon on a soft red tile, and its group's header shows how many are down, such as **3 down**, beside the number online. When a group's box is small, only the red number shows. Paused and unknown devices, and devices expected to be offline, stay grey.
+
 Status changes produce a short pulse on the affected node. Online/offline counts update with the graph refresh and respect the active site/group filters.
 
 ## Entity Lists And Bulk Assignment
