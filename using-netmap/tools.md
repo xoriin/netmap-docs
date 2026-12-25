@@ -35,10 +35,10 @@ By default, active tools only reach private targets. To allow public IP addresse
 
 The **Logs** tab shows NetMap's own recent log entries, so you can see what the server is doing without shell access to the container. It appears only for users with the `diagnostics_view` permission (Read system diagnostics).
 
-- Filter by **Level**, **Source** (such as `monitors`, `discovery`, `snmp`, `auth` or `syslog`), **Text** in the message, logger or exception, and a **Since** and **Until** time. Times are shown in your browser's time zone.
+- Filter by **Level** (the level you pick and above), **Source** (such as `monitors`, `discovery`, `snmp`, `auth` or `syslog`), **Text** in the message, logger or exception, and a **Since** and **Until** time under **Any time**. On a phone, all but the text search are behind **Filters**. Times are shown in your browser's time zone.
 - New entries appear automatically every few seconds. Select **Pause** to stop following them and **Resume** to continue.
-- Select **Load older** to page back through earlier entries.
-- Select a row that has an exception to expand it and read the stored traceback.
+- Select **Load older** below the list to page back through earlier entries.
+- Select a row to read its full message, date and logger. Rows marked **Traceback** also show the stored traceback.
 
 Entries include service start-up, monitor misses, monitor and device status changes, discovery and SNMP problems, and configuration changes. NetMap keeps them in memory only: the newest 5,000 by default, and the list starts empty after a restart. When older entries have been dropped to make room, the view shows **Some entries were dropped**. Passwords, tokens, keys, cookies and the password in a URL are replaced with `[REDACTED]` before an entry is stored.
 
