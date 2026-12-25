@@ -15,11 +15,12 @@ keywords: [admin, SNMP, SNMPv2c, SNMPv3, community, USM, profiles, credentials]
 
 ## Add A Profile
 
-1. In **Add SNMP Profile**, enter a **Name**, such as `Core network SNMP`.
-2. Choose the **Version**: **SNMPv2c** or **SNMPv3**.
-3. Enter the credentials for that version (see below).
-4. Check the **Port** (default 161), **Timeout** in seconds (1 to 15, default 3) and **Retries** (0 to 3, default 1).
-5. Select **Create profile**.
+1. Select **Add profile**.
+2. Enter a **Name**, such as `Core network SNMP`.
+3. Choose the **Version**: **SNMPv2c** or **SNMPv3**.
+4. Enter the credentials for that version (see below).
+5. Check the **Port** (default 161), **Timeout** in seconds (1 to 15, default 3) and **Retries** (0 to 3, default 1).
+6. Select **Add profile** to save it.
 
 ### SNMPv2c
 
@@ -47,11 +48,11 @@ NetMap encrypts the community and both keys with the master key before storing t
 
 ## Edit Or Delete A Profile
 
-**Profile Library** lists each **Profile** with its **Version** (`v2c` or `v3`), **Port**, **Timeout** and **Retries**. Select **Edit** to load a profile into the form, change any field and select **Save changes**. The **Community**, **Auth key** and **Privacy key** fields show "leave blank to keep": leave them blank to keep the saved secret, or type a new value to replace it. Clearing **Context name** removes it.
+The **SNMP Profiles** table lists each **Profile** with its **Version** (`v2c` or `v3`), **Port**, **Timeout** and **Retries**. Select **Edit** to open a profile, change any field and select **Save changes**. The **Community**, **Auth key** and **Privacy key** fields show "leave blank to keep": leave them blank to keep the saved secret, or type a new value to replace it. Clearing **Context name** removes it.
 
 Profiles created before NetMap 1.8.2 stay SNMPv2c. To move a device to SNMPv3, edit its profile, change the **Version** and enter the SNMPv3 credentials.
 
-Deleting a profile stops it being offered for new checks but doesn't delete any devices.
+**Delete** asks first. Deleting a profile stops it being offered for new checks but doesn't delete any devices.
 
 ## Where Profiles Are Used
 
