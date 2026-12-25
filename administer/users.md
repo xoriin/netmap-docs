@@ -16,30 +16,39 @@ keywords: [admin, users, accounts, password reset, unlock, force logout, 2FA]
 
 ## Add A User
 
-1. In **Add User**, enter a **Username** (3 to 80 characters) and a **Password** of at least 12 characters.
-2. Optionally enter an **Email**, which password reset emails need.
-3. Choose a **Role**, and clear **Active on create** if the account shouldn't sign in yet.
-4. Select **Create user**.
+1. Select **Add user**.
+2. Enter a **Username** (3 to 80 characters) and a **Password** of at least 12 characters.
+3. Optionally enter an **Email**, which password reset emails need.
+4. Choose a **Role**, and clear **Active straight away** if the account shouldn't sign in yet.
+5. Save the new user.
 
-## Manage Users
+## Find A User
 
-The **Users** table lists each **User**, **Role** and **Status**, with **Search users…** and **Refresh**. In each row you can:
+The **Users** list shows each person's **User**, **Role**, **Sign-in** and **Status**. Search by name or email, or filter by role and status. **Sign-in** shows whether the account uses a password or SSO, with a **2FA** pill when two-factor authentication is on.
 
-- upload or remove a photo, and add or change the email address;
-- change the **Role**, or switch the account between **Active** and **Disabled**;
-- select **Reset PW** to set a new password of at least 12 characters;
-- select **Unlock** to clear a sign-in lockout;
-- select **Reset 2FA** to turn off two-factor authentication for a user who has the **2FA** pill;
-- select **Logout** to end all of the user's sessions; and
-- select **Audit** to open their activity in [Security And Audit](./security-and-audit.md), if you have `audit_view`.
+## Manage A User
 
-Users who sign in with single sign-on show their provider and last SSO sign-in when you hover over the SSO marker.
+Select a user to open **User Details**. Change the **Email** or **Role**, then select **Save changes**. Nothing changes until you save, and **Cancel** puts the old values back.
+
+The other actions in the panel take effect on their own:
+
+| Action | What it does |
+|---|---|
+| **Password** | **Reset** sets a new password of at least 12 characters. For an account with no password, **Set** adds one beside single sign-on. |
+| **Two-factor** | **Reset** turns off two-factor authentication. Shown to SuperAdmins when the user has it on. |
+| **Sign-in lock** | **Unlock** clears failed sign-in attempts. |
+| **Sessions** | **Sign out** ends the user's sessions on every device. |
+| **Photo** | Add, change or remove a PNG, JPEG or WebP image of up to 2 MB. |
+| **Audit history** | **View** opens the user's activity in [Security And Audit](./security-and-audit.md). Needs `audit_view`. |
+| **Disable account** | Blocks sign-in and keeps the user's history. NetMap asks first. **Enable** lets them sign in again. |
+
+For an account that uses single sign-on, hover over the sign-in note under the username to see the last SSO sign-in.
 
 ## What Each Action Affects
 
 Resetting a password or two-factor authentication signs the user out everywhere. After a password reset, a notification tells you whether NetMap emailed the user. No email is sent if the user has no address, or if `APP_URL` and an enabled email notification method aren't set up.
 
-**Logout** ends sessions but leaves API keys working. Disabling an account stops both its sessions and its API keys, and role changes apply to both on the next request.
+**Sign out** ends sessions but leaves API keys working. Disabling an account stops both its sessions and its API keys, and role changes apply to both on the next request.
 
 ## Limits For Delegated User Managers
 
