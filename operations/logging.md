@@ -36,7 +36,7 @@ Restart after changing `LOG_LEVEL`.
 
 ## In-App Log
 
-**Tools → Logs** shows recent NetMap log entries in the browser for users with the `diagnostics_view` permission. It holds entries in memory only (5,000 by default) and starts empty after a restart, so use the container log for anything older. Secrets are redacted before an entry is stored. See [Tools](../using-netmap/tools.md#logs).
+**Admin → Logs** shows recent NetMap log entries in the browser for users with the `diagnostics_view` permission. It holds entries in memory only (5,000 by default) and starts empty after a restart, so use the container log for anything older. Secrets are redacted before an entry is stored. See [Logs](../administer/logs.md).
 
 Its settings are separate from `LOG_LEVEL`:
 

@@ -138,7 +138,7 @@ curl --fail-with-body \
 
 ### Events Do Not Arrive
 
-Received events appear in **Security**. **Tools → Logs** is NetMap's own application log and does not show them.
+Received events appear in **Security**. **Admin → Logs** is NetMap's own application log and does not show them.
 
 If **Unparsed packets** on the Security page is rising, messages are arriving but are not firewall events NetMap can read. **Admin → System** shows the last dropped message.
 

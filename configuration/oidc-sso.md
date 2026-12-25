@@ -98,7 +98,7 @@ Relevant settings include `OIDC_GROUP_CLAIM`, `OIDC_ROLE_MAPPINGS`, `OIDC_MANAGE
 - **Provider button missing:** check `OIDC_ENABLED`, managed settings, and whether the provider test passed.
 - **Redirect URI error:** compare the provider URI and `OIDC_REDIRECT_URL` character for character, including scheme, host, port, and path.
 - **State or nonce error:** retry in a fresh window and check that the reverse proxy preserves cookies and `X-Forwarded-Proto`.
-- **Email link did not occur:** the server log (Tools → Logs) gives the reason. Admin and two-factor accounts link only from their Profile; otherwise verify the email claim is verified and that the issuer/subject is not already linked to another account.
+- **Email link did not occur:** the server log (Admin → Logs) gives the reason. Admin and two-factor accounts link only from their Profile; otherwise verify the email claim is verified and that the issuer/subject is not already linked to another account.
 - **Unexpected role:** disable provider-managed roles, review the claim mapping, and restore the local role from Admin.
 - **No OpenID discovery document (HTTP 404):** the provider was reached but the issuer URL is wrong. Use the provider's base URL, not its sign-in or token endpoint.
 - **Provider unreachable:** test issuer discovery and JWKS reachability from inside the NetMap network namespace.

@@ -261,6 +261,7 @@ export default defineConfig({
           { text: "Alerts", link: "/administer/alerts" },
           { text: "Automation", link: "/administer/automation" },
           { text: "Security And Audit", link: "/administer/security-and-audit" },
+          { text: "Logs", link: "/administer/logs" },
           { text: "Configuration Reference", link: "/configuration/configuration" },
           { text: "Storage", link: "/configuration/storage" },
           { text: "OIDC SSO", link: "/configuration/oidc-sso" },

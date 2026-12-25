@@ -27,6 +27,7 @@ A SuperAdmin sees every tab. Anyone else sees only the tabs their permissions al
 | **Alerts** | `alert_write` | [Alerts](./alerts.md) |
 | **Automation** | `automation_manage` or `discovery_manage` | [Automation](./automation.md) |
 | **Security** | `audit_view` | [Security And Audit](./security-and-audit.md) |
+| **Logs** | `diagnostics_view` | [Logs](./logs.md) |
 
 Each tab's ID appears after `#` in the address, such as `#users`, so you can bookmark or share a tab. [Permissions](./permissions.md) explains each permission key and the built-in roles.
 

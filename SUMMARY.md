@@ -71,6 +71,7 @@
   - [Alerts](./administer/alerts.md)
   - [Automation](./administer/automation.md)
   - [Security And Audit](./administer/security-and-audit.md)
+  - [Logs](./administer/logs.md)
   - [Configuration Reference](./configuration/configuration.md)
   - [Storage](./configuration/storage.md)
   - [OIDC SSO](./configuration/oidc-sso.md)
