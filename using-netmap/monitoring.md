@@ -76,6 +76,12 @@ Checks can be paused, resumed, edited, or deleted; history is retained according
 
 The list can be kept in automatic alphabetical order or switched to manual order. Manual mode provides a drag handle on each row and stores the chosen sequence. Dragging shows a translucent copy and opens space at the prospective drop position.
 
+### Monitoring Delays On Status Pages
+
+Device, service and endpoint results reach status pages as their checks finish. If a result is overdue, its status shows **Unknown**, and the page says **Monitoring updates delayed**. A completed unsuccessful check still follows the normal down and retry rules.
+
+NetMap logs delays and shows **Monitoring needs attention** to SuperAdmins. Configure a recipient in an enabled SMTP notification profile to receive an email about a monitoring delay. Existing SMTP notification settings also work.
+
 ### DHCP Checks
 
 A DHCP check sends `DHCPINFORM` to UDP 67 and requires a matching `DHCPACK`. It never requests, renews, reserves, or releases a lease. The image grants only low-port bind capability for the UDP 68 reply. Microsoft DHCP commonly ignores an inform whose `ciaddr` is outside a served scope, so Docker bridge mode often needs `network_mode: host`.
