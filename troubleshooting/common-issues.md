@@ -33,6 +33,7 @@ Confirm the image tag and `/app/VERSION`, data-directory ownership, free disk, r
 | SNMP/LLDP empty | [Administration](../administer/snmp-profiles.md) | verify UDP 161, credentials, ACLs, device support, and Layer-2 visibility |
 | monitoring status stale/wrong | [Monitoring](../using-netmap/monitoring.md#health-model) | check expected/paused/lifecycle state, cache freshness, interval, worker, and ping capability |
 | service/HTTP check fails | [Monitoring](../using-netmap/endpoint-monitors.md#endpoint-history-and-troubleshooting) | inspect protocol, DNS, proxy, TLS, auth, assertion, timeout, and scope details |
+| emails do not arrive | [Notifications](../administer/notifications.md#notification-methods) | send a test from the SMTP method, then check the port, **Use STARTTLS**, sign-in details, and the spam folder |
 | syslog absent/live stream stale | [Security Events](../using-netmap/security-events.md#troubleshooting) | verify listeners, mappings, allowlist, WebSocket proxy, connection cap, and parser |
 | topology/IPAM/layout issue | [Topology](../using-netmap/topology.md#troubleshooting) or [IPAM](../using-netmap/ipam.md#troubleshooting) | clear filters, validate relationships/CIDRs, and check database locks |
 
