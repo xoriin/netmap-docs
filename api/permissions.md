@@ -41,7 +41,7 @@ The **Default roles** column lists the built-in roles that have the permission b
 | Run ping, traceroute, port check, SNMP probe and LLDP scans | `tools_active` | NetworkAdmin |
 | Export the device inventory | `inventory_export` | NetworkAdmin |
 | Export firewall logs | `firewall_export` | NetworkAdmin, SecurityAnalyst |
-| Generate the PDF network report | `report_export` | NetworkAdmin |
+| Generate the PDF network report and uptime reports | `report_export` | NetworkAdmin |
 | Edit subnets, reservations, DHCP leases and external IPAM | `ipam_write` | NetworkAdmin |
 | Add, edit and delete port targets, service checks and HTTP monitors, and run a device check | `monitoring_write` | NetworkAdmin |
 | Create, edit and test alert rules, and read alert deliveries | `alert_write` | NetworkAdmin |

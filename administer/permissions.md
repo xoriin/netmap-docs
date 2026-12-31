@@ -35,7 +35,7 @@ The **Label** column shows the name you see in Admin.
 | `tools_active` | Use active scanning | Nmap discovery and active port scans |
 | `inventory_export` | Export device inventory | Device list downloads as CSV, JSON or PDF |
 | `firewall_export` | Export firewall logs | Syslog and firewall event downloads as CSV |
-| `report_export` | Generate PDF reports | Full network PDF reports |
+| `report_export` | Generate reports | The PDF network report and uptime reports |
 | `ipam_write` | Edit IPAM | Creating and changing subnets, and DHCP lease imports |
 | `ipam_reservation_claim` | Claim reserved IPs | Converting an IP reservation into a device |
 | `monitoring_write` | Configure monitoring | Adding and removing monitoring targets |

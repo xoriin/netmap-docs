@@ -5,7 +5,7 @@ description: "Download inventory, firewall events, and PDF reports, or back up t
 
 # Exports
 
-The Exports workspace groups inventory and PDF report downloads above the firewall export controls. On wide screens, a separate information column shows available row counts, recent export activity, the last download time, and a CSV/JSON/PDF format guide. The page has a maximum width for readability; smaller screens stack these sections. Only download panels and format guidance permitted for your role are shown.
+The Exports workspace shows the uptime report first, then the inventory and PDF report downloads, then the firewall export controls. On wide screens, a separate information column shows available row counts, recent export activity, the last download time, and a CSV/JSON/PDF format guide. The page has a maximum width for readability; smaller screens stack these sections. Only download panels and format guidance permitted for your role are shown.
 
 Export permissions are separate: `inventory_export`, `firewall_export`, and `report_export`. Database backup/restore and scheduled-backup administration require `backup_manage`; restore is SuperAdmin-only.
 
@@ -14,6 +14,7 @@ Export permissions are separate: `inventory_export`, `firewall_export`, and `rep
 | Inventory | Device records for spreadsheets or automation | `inventory_export` |
 | Firewall | Syslog/firewall events for investigation or archive | `firewall_export` |
 | PDF report | Human-readable network report | `report_export` |
+| Uptime report | Uptime, time down and outages per device, group, location or VLAN | `report_export` |
 | Backup | Database backup for recovery | `backup_manage` (restore: SuperAdmin) |
 
 ## Before You Start
@@ -29,6 +30,15 @@ CSV exports prefix text that begins like a spreadsheet formula (`=`, `+`, `-`, o
 Firewall CSV/JSON exports apply the active full-text/structured filters and a server-side row limit. Fields include received/event time, source host, source/destination addresses and ports, protocol, action, interface, direction, rule/tracker identifiers, reason, and raw log. Export only the filtered data needed for an investigation.
 
 The PDF network report is a generated snapshot containing a topology/device summary, inventory sample, IP summary, recent firewall counts, top blocked sources/destinations, retention status, and an explicit note where broader certificate/security reporting is not implemented. Generation time and current database availability affect its contents.
+
+## Uptime Report
+
+Choose a **Period** (up to the last 30 days, which is how long NetMap keeps check history), what each row is, and which devices to include. The preview shows the five rows with the lowest uptime. **Download CSV** gives you every row.
+
+- Only devices that are being monitored now are included.
+- Paused time, maintenance windows and time when NetMap was not running are not counted as up or down. If less than 90% of the period was checked, the row says how much was. The CSV has this for every row as `checked_percent`.
+- For a group, location or VLAN, uptime covers all its devices together, and **Longest** is the longest outage of any one device.
+- A device that is expected to be offline counts as up while it is offline.
 
 ## Backups
 
@@ -55,6 +65,8 @@ Administrators configure enablement, interval in hours, retention count, and the
 - `GET /api/v1/exports/inventory?format=csv|json`
 - `GET /api/v1/exports/firewall?format=csv|json`
 - `GET /api/v1/exports/report.pdf`
+- `GET /api/v1/exports/uptime?by=device|group|location|vlan&days=30`
+- `GET /api/v1/exports/uptime.csv`
 - `GET /api/v1/exports/backup`
 - `POST /api/v1/exports/backup/encrypted`
 - `POST /api/v1/exports/restore/validate`
