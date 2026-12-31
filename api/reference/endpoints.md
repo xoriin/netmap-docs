@@ -31,7 +31,8 @@ SuperAdmin passes every permission check except where a row says otherwise. Role
 | GET | `/api/openapi.json` | Public | OpenAPI schema |
 | GET | `/api/docs` | Public | Swagger UI |
 | GET | `/api/v1/health` | Public | API health |
-| GET | `/api/v1/system/version` | Public | Installed version and release highlights |
+| GET | `/api/v1/system/version` | Public | Installed version and release highlights. `latest`, `up_to_date` and `update_dismissed` are only meaningful for a SuperAdmin; for anyone else `latest` is null |
+| POST | `/api/v1/system/version/dismiss` | SuperAdmin | Hide the update banner for yourself for one version |
 
 ## Setup
 
@@ -54,6 +55,8 @@ Once any user exists, `POST /api/v1/setup/admin` returns `409` (`Initial setup i
 | POST | `/api/v1/auth/logout` | Public | Sign out and revoke the refresh session |
 | POST | `/api/v1/auth/forgot-password` | Public | Request a password reset email |
 | POST | `/api/v1/auth/reset-password` | Public | Set a new password with a reset token |
+| POST | `/api/v1/auth/sign-in-notice` | Public | Read the sign-in an emailed sign-out link belongs to |
+| POST | `/api/v1/auth/sign-in-notice/sign-out` | Public | Sign out that device |
 | GET | `/api/v1/auth/oidc/status` | Public | SSO availability |
 | GET | `/api/v1/auth/oidc/login` | Public | Start SSO sign-in |
 | GET | `/api/v1/auth/oidc/callback` | Public | SSO callback |
@@ -206,6 +209,8 @@ See [API Authentication](../authentication.md#api-keys) for creating, rotating a
 | GET | `/api/v1/topology/devices` | Signed in | List devices |
 | POST | `/api/v1/topology/devices/bulk-update` | `topology_write` | Update many devices |
 | POST | `/api/v1/topology/devices/live-status` | Signed in | Live status for listed devices |
+| GET | `/api/v1/topology/devices/{device_id}/remote-ports` | Signed in | Whether the device answers on its SSH and RDP ports |
+| POST | `/api/v1/topology/devices/resolve-hostname` | `topology_write` | Look up a hostname the way monitoring does |
 | GET | `/api/v1/topology/devices/{device_id}/security-events` | `security_view` | Security events for a device |
 | POST | `/api/v1/topology/devices` | `topology_write` | Create a device |
 | POST | `/api/v1/topology/devices/import` | `topology_write` | Import devices |
@@ -311,6 +316,9 @@ Layouts belong to the user who saved them. Another user's layout ID returns `404
 | DELETE | `/api/v1/monitoring/port-targets/{target_id}` | `monitoring_write` | Delete a service check (older path) |
 | DELETE | `/api/v1/monitoring/service-checks/{target_id}` | `monitoring_write` | Delete a service check |
 | POST | `/api/v1/monitoring/devices/{device_id}/check` | `monitoring_write` | Check a device now |
+| GET | `/api/v1/monitoring/devices/{device_id}/snooze` | Signed in | Read a device's alert snooze, or null |
+| PUT | `/api/v1/monitoring/devices/{device_id}/snooze` | `topology_write` | Snooze a device's alerts |
+| DELETE | `/api/v1/monitoring/devices/{device_id}/snooze` | `topology_write` | End a device's alert snooze |
 
 Each `/monitoring/port-targets` path is an older alias of the matching `/monitoring/service-checks` path.
 
@@ -325,6 +333,10 @@ Each `/monitoring/port-targets` path is an older alias of the matching `/monitor
 | PATCH | `/api/v1/monitors/{monitor_id}` | `monitoring_write` | Update an HTTP monitor |
 | DELETE | `/api/v1/monitors/{monitor_id}` | `monitoring_write` | Delete an HTTP monitor |
 | GET | `/api/v1/monitors/{monitor_id}/history` | Signed in | HTTP monitor history |
+| PUT | `/api/v1/monitors/{monitor_id}/snooze` | `monitoring_write` | Snooze an HTTP monitor's alerts |
+| DELETE | `/api/v1/monitors/{monitor_id}/snooze` | `monitoring_write` | End an HTTP monitor's alert snooze |
+
+Both snooze `PUT` requests take `until`: a time with a timezone, up to 30 days ahead, or `null` for until it recovers.
 
 NetworkAdmin can always change monitors. Other roles need `monitoring_write`, otherwise the request returns `403` (`Insufficient permissions`).
 
@@ -431,6 +443,8 @@ API keys cannot open the live event stream. It takes a session access token in i
 | GET | `/api/v1/exports/inventory` | `inventory_export` | Export device inventory |
 | GET | `/api/v1/exports/firewall` | `firewall_export` | Export firewall events |
 | GET | `/api/v1/exports/report.pdf` | `report_export` | Generate the PDF network report |
+| GET | `/api/v1/exports/uptime` | `report_export` | Preview the uptime report |
+| GET | `/api/v1/exports/uptime.csv` | `report_export` | Download the uptime report |
 | GET | `/api/v1/exports/backup` | `backup_manage` | Download a database backup |
 | POST | `/api/v1/exports/backup/encrypted` | `backup_manage` | Download an encrypted database backup |
 | POST | `/api/v1/exports/restore/validate` | SuperAdmin | Validate a backup before restore |
