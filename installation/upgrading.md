@@ -37,6 +37,14 @@ curl --fail http://127.0.0.1:8080/api/health
 
 ## Version Notes
 
+### 1.8.5: Offline Devices And Email
+
+No settings need changing, but check these after you upgrade:
+
+- **More devices may show as offline.** An open DNS port (53) no longer counts as online by itself, because some firewalls answer it for every address. A device that is up but does not answer ping needs one of TCP ports 80, 443, 22, 8080 or 8443 open to NetMap; see [Monitoring](../using-netmap/monitoring.md).
+- **Emails may start arriving.** Mail servers on port 465 never received anything from NetMap before. If you use one, alerts and account emails now work.
+- **Alert emails have new titles.** They now say what happened, such as **Device name (IP address) is now OFFLINE**, instead of **NetMap Notification**. Update any mail rules that look for the old title.
+
 ### 1.8.2: Container User
 
 New installs run as user and group `1000:1000`. An existing install keeps running as whoever already owns its data, so upgrading never changes file ownership:
