@@ -75,7 +75,7 @@ Production images are published to Docker Hub as `xoriin/netmap` for `linux/amd6
 |---|---|---|
 | `xoriin/netmap:<version>` | A specific release | Production pinning and rollback |
 | `xoriin/netmap:latest` | The newest release | Convenience, if you pull and upgrade on purpose |
-| `xoriin/netmap:test` | A build from the test branch | Testing only |
+| `xoriin/netmap:test` | The newest build from the test branch | Trying new features before release; back up first, as it can be less stable |
 
 `latest` never updates a running container by itself, and pulling it later may give you a different image. Pin a version for change control.
 

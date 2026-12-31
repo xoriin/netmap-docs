@@ -127,7 +127,7 @@ The browser holds the sign-in cookies plus preferences such as table widths, pag
 
 | Destination | When |
 |---|---|
-| GitHub | When the app checks for a new release or loads release notes |
+| GitHub | When a SuperAdmin uses the app and it checks for a new release, or when it loads release notes and [release notices](../administer/release-notices.md) |
 | Your OIDC provider | When single sign-on is set up or used |
 | Notification providers | When an alert is sent by email, ntfy, Telegram, Signal or Apprise |
 | HTTP monitor targets and proxy | On each check of a configured monitor |

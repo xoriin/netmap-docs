@@ -14,7 +14,9 @@ The tab opens with a **Version** card beside six summary cards: **Live ping inte
 
 The **Version** card shows the installed version with its channel, such as `Dev: 1.7.0`, and the latest release with **Up to date** or **Update available**. It also opens **What's new**, which appears once for each user and version. Its footer shows when diagnostics were loaded and the process ID, and **Refresh** reloads them. Without internet access, the card shows the installed version only.
 
-Every signed-in user sees the installed version in the expanded sidebar footer, with a link when a newer release exists.
+Every signed-in user sees the installed version in the expanded sidebar footer.
+
+When a newer release exists, SuperAdmins also see an amber link to it, such as **v1.8.5 available**, at the bottom of the sidebar until NetMap is updated. If the sidebar is collapsed, or on a phone, a banner shows as well. **Dismiss** hides the banner for you until the next release. NetMap does not install updates itself; see [Upgrading](../install-and-upgrade.md).
 
 ## App Settings
 
