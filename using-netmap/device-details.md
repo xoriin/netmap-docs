@@ -41,6 +41,17 @@ The form and details view support:
 
 Health is resolved from observed state, expected status, monitoring pause, and lifecycle. Do not interpret the raw manual status as the final health badge. An expected-offline device is intentional; a paused, retired, or ignored device is not actively monitored.
 
+## Connect With SSH Or RDP
+
+The **Connect** line opens a client on your own computer. NetMap is not part of the connection, and it never asks for or stores the password.
+
+- **SSH** opens your computer's SSH client. The copy button beside it copies the command, for example `ssh -p 2222 admin@192.168.1.40`, if your browser has no SSH client set up.
+- **RDP** downloads a small `.rdp` file that opens in Remote Desktop.
+
+NetMap checks ports 22 (SSH) and 3389 (RDP) when you open the details, and shows a button only for a port that answers. If neither does, there is no **Connect** line. Users with `topology_write` can change this with the settings button on the same line, or **Remote access** at the bottom of the details when the line is hidden: turn SSH or RDP on or off, and add a username or a different port. NetMap then checks the ports you saved. The check runs from the NetMap server, so a device that only your own computer can reach has no buttons. Read-only users can use the buttons but not change the settings.
+
+A device monitored by hostname connects by that hostname. Other devices use the IP address.
+
 ## Organisation And Enrichment
 
 Assign a VLAN/group explicitly or leave it unassigned. A topology group label can also be inferred from relationships; inference does not create an explicit group assignment. Assign a location/site to include the device in site filters. Subnet accepts CIDR notation.
@@ -49,11 +60,11 @@ Tags are comma-separated values and notes are free text. An SNMP profile can be 
 
 ## Monitoring And Favourites
 
-Pause or resume monitoring from the details header. Paused devices show a paused state rather than an outage and do not receive normal checks. Favourites are per-user and affect the Overview favourites list only; favouriting never changes monitoring or inventory data.
+Pause or resume monitoring from the details header. Paused devices show a paused state rather than an outage and do not receive normal checks. To keep checking but mute alerts, use the bell on the **Status** row; see [Snooze Alerts](monitoring.md#snooze-alerts). Favourites are per-user and affect the Overview favourites list only; favouriting never changes monitoring or inventory data.
 
 ## Activity And SNMP ARP Enrichment
 
-The Activity tab is available to users with security-event permission. It correlates firewall activity to the device IP and isolates firewall-database failures from the main device view. With an SNMP profile, **SNMP ARP preview** lists proposed field changes without writing them. Review the current and suggested values, then choose **Apply updates**; no-change previews are safe to dismiss.
+The Activity tab is available to users with security-event permission. It shows how many firewall events in the last 24 hours were passed or blocked, then the latest ones, each with the other address, the direction, the port and the time. The same event several times in a row is shown once with a count, such as **×5**. A firewall-database failure does not affect the rest of the device view. With an SNMP profile, **SNMP ARP preview** lists proposed field changes without writing them. Review the current and suggested values, then choose **Apply updates**; no-change previews are safe to dismiss.
 
 Refresh Inventory after applying enrichment.
 
