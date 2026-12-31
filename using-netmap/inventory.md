@@ -43,7 +43,7 @@ Click a sortable header to change direction. The column and direction you choose
 
 ## Columns And Selection
 
-Drag a column divider to resize one column; your widths are saved in this browser. Double-click a divider to reset the defaults. Wide grids scroll sideways. Tick individual rows, or use the tick box in the table header to select every device on the page. While anything is ticked, the toolbar shows the bulk actions instead: **Select all** (every device matching the filters, on all pages), **Change**, **Enable**, **Disable**, **Delete**, and **×** to clear the selection. On a phone, the same actions are in the **Bulk** menu.
+Drag a column divider to resize one column; your widths are saved in this browser. Double-click a divider to reset the defaults. Wide grids scroll sideways. While a device is open beside the list, the list shows only the columns that fit; your widths come back when you close it. Tick individual rows, or use the tick box in the table header to select every device on the page. While anything is ticked, the toolbar shows the bulk actions instead: **Select all** (every device matching the filters, on all pages), **Change**, **Enable**, **Disable**, **Delete**, and **×** to clear the selection. On a phone, the same actions are in the **Bulk** menu.
 
 Bulk actions can assign a group/VLAN, device type, or location (including clearing a value), pause or resume monitoring, and delete devices. Every destructive operation asks for confirmation. Bulk edits require `topology_write`; deleting a device also removes or detaches related records according to the API device-delete rules.
 

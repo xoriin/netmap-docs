@@ -62,11 +62,17 @@ If a workspace error boundary appears, retry the workspace or navigate away and 
 
 At a viewport width of 760px or less, NetMap switches to a phone layout:
 
-- the sidebar is replaced by bottom tabs for **Home**, **Inventory**, **Monitor**, and **Map**, plus **More**; the Inventory tab shows the open discovery observation count;
-- **More** opens a sheet with the remaining workspaces, the light/dark mode switch, Docs, and **Sign out**;
-- Inventory, Monitoring, IPAM, and Admin show their sections as a switcher above the workspace;
-- Inventory and Monitoring filters fold behind a **Filters** button that shows the number of active filters;
+- the sidebar is replaced by bottom tabs for **Home**, **Devices**, **Map**, and **Networks**, plus **More**; the Devices tab shows the open discovery observation count;
+- **Home** starts with what is down and for how long, then lists your networks with problems first; tap **Charts** for the Overview charts;
+- **Devices** holds devices, endpoints, and cloud assets in one place, with whatever is down at the top; use **+** to add, scan, or import;
+- a device opens on its own page with its state, connect, snooze and pause buttons, connected devices, and details; tap the pencil to edit it;
+- **Map** shows each group as a box with how many devices are up or down and how many links it has to other groups. The group linked to the most others is at the top. Tap a group for its devices and links, or the button at the top right for the full map;
+- **Networks** lists your address ranges and VLANs together, with how many addresses are in use. Tap one for its gateway, DNS, DHCP range and devices. Addresses and reservations, External IPs, and Groups & VLANs are at the bottom of the list;
+- **More** lists the remaining workspaces, the light/dark mode switch, Docs, and **Sign out**;
+- Monitoring and Admin show their sections as a switcher above the workspace;
+- Devices and Monitoring filters fold behind a **Filters** button that shows the number of active filters;
 - the Monitoring device and endpoint tables, the Status pages list, and the VLANs list become card lists;
+- changing many devices at once needs a wider screen;
 - the Tools tabs sit in one row that you swipe sideways; and
 - the device and endpoint monitoring pop-ups fill the screen, and other dialogs open as sheets from the bottom of the screen.
 
