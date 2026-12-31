@@ -26,7 +26,27 @@ NetMap accepts common RFC-style and firewall log formats. Parsed fields include 
 
 ## Traffic Mix And Top Sources
 
-The workspace opens with **Traffic Mix** and **Top Sources** beside the **Stored events**, **Received packets**, **Unparsed packets**, and **Denied senders** cards. Both charts use the events currently loaded in the table, so they follow your filters and live events. **Traffic Mix** splits them into **Blocked** (block, reject, or drop actions), **Passed** (pass or allow), and **Other**, with the blocked share in the ring. **Top Sources** ranks the five source IPs with the most events and shows how many of each were blocked.
+The workspace opens with **Traffic Mix** and **Top Sources** beside the **Stored events**, **Received packets**, **Unparsed packets**, and **Denied senders** cards. Both charts use the events currently loaded in the table, so they follow your filters and live events. **Traffic Mix** splits them into **Blocked** (block, deny, reject, or drop actions), **Passed** (pass, allow, or accept), and **Other**, with the blocked share in the ring. **Top Sources** ranks the five source IPs with the most events and shows how many of each were blocked.
+
+## Event List
+
+The timeline above the list shows the loaded events over time, coloured by result. Each row shows the time, result, source, destination, service, interface and rule. Blocked events have a red edge. The service is the usual one for the destination port, so **HTTPS** means port 443, not that NetMap inspected the traffic.
+
+NetMap describes each address with the first of these that fits:
+
+| Address | Shown as |
+|---|---|
+| A device in NetMap | its name and icon |
+| Has a DHCP lease, IP reservation or recorded public address | that name and where it came from |
+| Inside your network but not known | **Not in NetMap**, marked in amber |
+| On the internet | **Internet** and the country the address is registered in |
+| Broadcast, multicast and similar | a label saying so |
+
+Countries are looked up inside NetMap, so no addresses are sent out.
+
+Select a row to open its details. They start with a sentence saying what happened, then compare both ends (device, address, port, and network), list the rule, interface, and how many loaded events came from the same source, and end with the raw log. From there you can show a device on the map, add an unknown address as a device (requires `topology_write`), filter by the source or rule, or copy the log. NetMap never adds devices from logs by itself, because the source address in a log can be faked.
+
+Select an address, result, port, interface or rule in a row to filter by it.
 
 ## Search And Filters
 
@@ -34,7 +54,7 @@ Search raw text with full-text matching or combine structured filters for addres
 
 ## Live Events And Device Correlation
 
-The live stream uses an authenticated WebSocket and reconnects when the connection drops, subject to `SYSLOG_WS_MAX_CONNECTIONS`; after reconnecting it reloads the event list so events received while offline are not missed, and the topbar shows whether the stream is connecting, connected, reconnecting, or paused. With **Auto-scroll** on, the table follows new events to the top. Event table columns can be resized by dragging their dividers; widths are remembered per browser, and **Reset columns** (or double-clicking a divider) restores the default layout.
+The live stream uses an authenticated WebSocket and reconnects when the connection drops, subject to `SYSLOG_WS_MAX_CONNECTIONS`; after reconnecting it reloads the event list so events received while offline are not missed, and the topbar shows whether the stream is connecting, connected, reconnecting, or paused. With **Auto-scroll** on, the table follows new events to the top. While an event is open, the list stays where it is so you can read it. Event table columns can be resized by dragging their dividers; widths are remembered per browser, and **Reset columns** (or double-clicking a divider) restores the default layout.
 
 API-key authentication is intentionally not supported for this WebSocket; use a browser session or the polling API. Selecting a device activity view correlates events by the device IP and returns an isolated empty/error result if the firewall database is unavailable; it does not make topology perform a broad log aggregation.
 
@@ -62,6 +82,7 @@ Schema-level corruption of `firewall.db` triggers controlled disposal, removal o
 
 - `GET /api/v1/syslog/status`
 - `GET /api/v1/syslog/events`
+- `POST /api/v1/syslog/addresses`
 - `GET/POST /api/v1/syslog/searches`
 - `DELETE /api/v1/syslog/searches/{search_id}`
 - WebSocket live stream (browser session authentication)
